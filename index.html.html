@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Magia do Sabor – Cardápio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#111;font-family:'Inter',sans-serif;color:#f0ebe3;min-height:100vh}
+
+/* ── HERO ── */
+.hero{position:relative;height:100svh;min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80');background-size:cover;background-position:center;filter:brightness(.45)}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to top,#111 0%,rgba(17,17,17,.6) 40%,transparent 100%)}
+.hero-content{position:relative;z-index:2;padding:0 20px 40px}
+.hero-badge{display:inline-block;background:#c8a96e;color:#111;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:4px;margin-bottom:14px}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(38px,10vw,72px);font-weight:800;line-height:1;color:#fff;margin-bottom:10px}
+.hero-title span{color:#c8a96e}
+.hero-sub{color:rgba(255,255,255,.6);font-size:15px;margin-bottom:24px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.cta-wpp{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:14px;padding:13px 22px;border-radius:10px;text-decoration:none}
+.cta-loc{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:14px;padding:13px 20px;border-radius:10px;text-decoration:none}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:100;background:#111;border-bottom:1px solid #222;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-item{flex-shrink:0;padding:14px 18px;font-size:13px;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.nav-item.on,.nav-item:hover{color:#c8a96e;border-bottom-color:#c8a96e}
+
+/* ── WRAP ── */
+.wrap{max-width:700px;margin:0 auto;padding:0 16px 120px}
+
+/* ── SEÇÃO ── */
+.sec{padding-top:48px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+.sec-head h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff}
+.sec-head .linha{flex:1;height:1px;background:#222}
+.sec-count{font-size:12px;color:rgba(255,255,255,.3);letter-spacing:.04em}
+
+/* ── CARD DESTAQUE (1 por seção) ── */
+.card-hero{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;margin-bottom:12px;cursor:pointer}
+.card-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card-hero:hover img{transform:scale(1.04)}
+.card-hero-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 60%)}
+.card-hero-body{position:relative;z-index:2;padding:20px}
+.card-hero-body .nome{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:4px}
+.card-hero-body .ing{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5;margin-bottom:10px}
+.card-hero-body .bot-row{display:flex;align-items:center;gap:8px}
+.preco-pill{background:#c8a96e;color:#111;font-weight:800;font-size:15px;padding:5px 14px;border-radius:20px}
+.tag-pill{background:rgba(255,255,255,.15);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+
+/* ── LISTA ITENS ── */
+.lista{display:flex;flex-direction:column;gap:2px}
+.item{display:flex;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid #1e1e1e;transition:background .15s;border-radius:8px}
+.item:hover{background:#191919}
+.item:last-child{border-bottom:none}
+.item-img{width:72px;height:72px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#222}
+.item-body{flex:1;min-width:0}
+.item-nome{font-weight:600;font-size:14px;color:#f0ebe3;margin-bottom:3px}
+.item-ing{font-size:12px;color:rgba(255,255,255,.4);line-height:1.5}
+.item-right{text-align:right;flex-shrink:0}
+.item-preco{font-weight:700;font-size:15px;color:#c8a96e;white-space:nowrap}
+.item-unid{font-size:10px;color:rgba(255,255,255,.3);margin-top:2px}
+.pill-pop{display:inline-block;background:#c8a96e22;color:#c8a96e;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-top:4px}
+
+/* ── BANNER INFO ── */
+.banner{background:#191919;border-radius:14px;padding:18px 20px;margin-top:40px;display:grid;gap:16px}
+.brow{display:flex;align-items:flex-start;gap:14px}
+.bico{width:38px;height:38px;background:#222;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.btxt{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6}
+.btxt strong{color:#f0ebe3;font-weight:600}
+.divrow{height:1px;background:#222}
+
+/* ── FOOTER FIXO ── */
+.footer-fix{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #1e1e1e;padding:12px 16px;display:flex;gap:10px;z-index:200}
+.fbtn-wpp{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:14px;padding:14px;border-radius:12px;text-decoration:none}
+.fbtn-loc{display:flex;align-items:center;justify-content:center;gap:6px;background:#191919;border:1px solid #2a2a2a;color:rgba(255,255,255,.7);font-weight:600;font-size:13px;padding:14px 18px;border-radius:12px;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🍽️ Cardápio Digital</div>
+    <h1 class="hero-title">Magia do<br><span>Sabor</span></h1>
+    <p class="hero-sub">Marmitaria caseira · Jardim Marília · Marília/SP</p>
+    <div class="hero-ctas">
+      <a class="cta-wpp" href="https://wa.me/5514XXXXXXXXX?text=Olá!%20Vi%20o%20cardápio%20e%20gostaria%20de%20fazer%20um%20pedido%20😊" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Fazer Pedido
+      </a>
+      <a class="cta-loc" href="https://www.google.com/maps/search/Magia+do+Sabor+Jardim+Marilia+SP" target="_blank">
+        📍 Como Chegar
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <button class="nav-item on" onclick="ir('marmitas',this)">Marmitas</button>
+  <button class="nav-item" onclick="ir('pratos',this)">Pratos</button>
+  <button class="nav-item" onclick="ir('porcoes',this)">Porções</button>
+  <button class="nav-item" onclick="ir('bebidas',this)">Bebidas</button>
+  <button class="nav-item" onclick="ir('sobremesas',this)">Sobremesas</button>
+</nav>
+
+<div class="wrap">
+
+  <!-- ══ MARMITAS ══ -->
+  <section class="sec" id="marmitas">
+    <div class="sec-head">
+      <h2>Marmitas</h2>
+      <div class="linha"></div>
+      <span class="sec-count">8 itens</span>
+    </div>
+
+    <!-- destaque -->
+    <div class="card-hero">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800&q=80" alt="Marmita de Churrasco" loading="lazy"/>
+      <div class="card-hero-grad"></div>
+      <div class="card-hero-body">
+        <div class="nome">Marmita de Churrasco</div>
+        <div class="ing">Arroz, feijão, carne na brasa, linguiça, creme de milho e vinagrete</div>
+        <div class="bot-row">
+          <span class="preco-pill">R$ 22,90</span>
+          <span class="tag-pill">⭐ Mais pedida</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- lista -->
+    <div class="lista">
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=200&q=75" alt="Frango Grelhado" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Frango Grelhado</div>
+          <div class="item-ing">Arroz, feijão, frango grelhado, salada e farofa da casa</div>
+          <span class="pill-pop">🔥 Popular</span>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 18,90</div>
+          <div class="item-unid">individual</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=200&q=75" alt="Bife Acebolado" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Bife Acebolado</div>
+          <div class="item-ing">Arroz, feijão, bife acebolado, batata frita e vinagrete</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 19,90</div>
+          <div class="item-unid">individual</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=200&q=75" alt="Frango a Milanesa" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Frango à Milanesa</div>
+          <div class="item-ing">Arroz, feijão, filé à milanesa, batata frita e creme de milho</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 19,90</div>
+          <div class="item-unid">individual</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=200&q=75" alt="Bife a Cavalo" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Bife a Cavalo</div>
+          <div class="item-ing">Arroz, feijão, bife com ovo frito, batata frita e salada</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 20,90</div>
+          <div class="item-unid">individual</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=200&q=75" alt="Strogonoff" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Strogonoff de Frango</div>
+          <div class="item-ing">Arroz, strogonoff cremoso de frango e batata palha</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 19,90</div>
+          <div class="item-unid">individual</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1501200291289-c5a76c232e5f?w=200&q=75" alt="Coxa Assada" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Coxa e Sobrecoxa Assada</div>
+          <div class="item-ing">Arroz, feijão, coxa assada, macarrão ao alho e óleo e farofa</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 18,90</div>
+          <div class="item-unid">individual</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=200&q=75" alt="Carne Moída com Legumes" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Carne Moída com Legumes</div>
+          <div class="item-ing">Arroz, feijão, carne moída refogada com legumes e batata frita</div>
+          <span class="pill-pop">🌿 Saudável</span>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 17,90</div>
+          <div class="item-unid">individual</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PRATOS ══ -->
+  <section class="sec" id="pratos">
+    <div class="sec-head">
+      <h2>Pratos</h2>
+      <div class="linha"></div>
+      <span class="sec-count">3 itens</span>
+    </div>
+
+    <div class="card-hero">
+      <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=800&q=80" alt="Frango Parmegiana" loading="lazy"/>
+      <div class="card-hero-grad"></div>
+      <div class="card-hero-body">
+        <div class="nome">Frango Parmegiana</div>
+        <div class="ing">Filé (~180g), molho de tomate, queijo derretido, arroz, feijão e batata chips</div>
+        <div class="bot-row">
+          <span class="preco-pill">R$ 25,90</span>
+          <span class="tag-pill">⭐ Destaque</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lista">
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=200&q=75" alt="Panqueca de Carne" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Panqueca de Carne</div>
+          <div class="item-ing">Arroz, feijão, 2 panquecas de carne ao molho, ovo frito e lombo suíno</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 21,90</div>
+          <div class="item-unid">prato</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1548940740-204726a19be3?w=200&q=75" alt="Espetinho" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Espetinho na Brasa</div>
+          <div class="item-ing">Arroz, feijão, 3 espetinhos de carne ou frango na brasa, vinagrete e farofa</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 23,90</div>
+          <div class="item-unid">prato</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PORÇÕES ══ -->
+  <section class="sec" id="porcoes">
+    <div class="sec-head">
+      <h2>Porções</h2>
+      <div class="linha"></div>
+      <span class="sec-count">3 itens</span>
+    </div>
+
+    <div class="lista">
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=200&q=75" alt="Batata Frita" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Batata Frita</div>
+          <div class="item-ing">Batata palito crocante com molho especial da casa</div>
+          <span class="pill-pop">🔥 Popular</span>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 14,90</div>
+          <div class="item-unid">porção</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=200&q=75" alt="Bolinho de Arroz" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Bolinho de Arroz</div>
+          <div class="item-ing">Bolinhos fritos com queijo, servidos com molho de pimenta</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 12,90</div>
+          <div class="item-unid">porção</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=200&q=75" alt="Linguiça na Brasa" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Linguiça na Brasa</div>
+          <div class="item-ing">Linguiça artesanal grelhada com pão de alho e vinagrete</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 16,90</div>
+          <div class="item-unid">porção</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BEBIDAS ══ -->
+  <section class="sec" id="bebidas">
+    <div class="sec-head">
+      <h2>Bebidas</h2>
+      <div class="linha"></div>
+      <span class="sec-count">3 itens</span>
+    </div>
+
+    <div class="lista">
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=200&q=75" alt="Refrigerante" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Refrigerante Lata 350ml</div>
+          <div class="item-ing">Coca-Cola, Guaraná, Fanta Laranja ou Fanta Uva</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 5,00</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?w=200&q=75" alt="Suco Natural" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Suco Natural 300ml</div>
+          <div class="item-ing">Laranja, limão, maracujá ou goiaba — feito na hora</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 7,00</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=200&q=75" alt="Água" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Água Mineral 500ml</div>
+          <div class="item-ing">Com gás ou sem gás</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 3,00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SOBREMESAS ══ -->
+  <section class="sec" id="sobremesas">
+    <div class="sec-head">
+      <h2>Sobremesas</h2>
+      <div class="linha"></div>
+      <span class="sec-count">2 itens</span>
+    </div>
+
+    <div class="card-hero">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=80" alt="Pudim" loading="lazy"/>
+      <div class="card-hero-grad"></div>
+      <div class="card-hero-body">
+        <div class="nome">Pudim de Leite Condensado</div>
+        <div class="ing">Pudim caseiro com calda de caramelo — feito todo dia</div>
+        <div class="bot-row">
+          <span class="preco-pill">R$ 6,00</span>
+          <span class="tag-pill">❤️ Favorito</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lista">
+      <div class="item">
+        <img class="item-img" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=200&q=75" alt="Banana Caramelada" loading="lazy"/>
+        <div class="item-body">
+          <div class="item-nome">Banana Caramelada</div>
+          <div class="item-ing">Banana frita com canela e doce de leite ou chocolate</div>
+        </div>
+        <div class="item-right">
+          <div class="item-preco">R$ 5,00</div>
+          <div class="item-unid">porção</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER INFO -->
+  <div class="banner">
+    <div class="brow">
+      <div class="bico">📍</div>
+      <div class="btxt"><strong>Endereço</strong><br>Jardim Marília · Marília/SP<br><small style="color:#555">(atualize com o endereço completo)</small></div>
+    </div>
+    <div class="divrow"></div>
+    <div class="brow">
+      <div class="bico">🕐</div>
+      <div class="btxt"><strong>Horário</strong><br>Segunda a Sexta: 10h às 14h · Sábado: 10h às 13h</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="brow">
+      <div class="bico">🛵</div>
+      <div class="btxt"><strong>Delivery</strong><br>Pedidos pelo WhatsApp ou iFood. Taxa de entrega conforme bairro.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER FIXO -->
+<div class="footer-fix">
+  <a class="fbtn-wpp"
+     href="https://wa.me/5514XXXXXXXXX?text=Olá!%20Vi%20o%20cardápio%20e%20gostaria%20de%20fazer%20um%20pedido%20😊"
+     target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    Fazer Pedido
+  </a>
+  <a class="fbtn-loc" href="https://www.google.com/maps/search/Magia+do+Sabor+Jardim+Marilia+SP" target="_blank">
+    📍 Localização
+  </a>
+</div>
+
+<script>
+function ir(id, btn) {
+  const el = document.getElementById(id);
+  const nav = document.getElementById('nav');
+  const top = el.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
+  window.scrollTo({ top, behavior: 'smooth' });
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+const ids = ['marmitas','pratos','porcoes','bebidas','sobremesas'];
+window.addEventListener('scroll', () => {
+  const offset = document.getElementById('nav').offsetHeight + 24;
+  let cur = '';
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= offset) cur = id;
+  });
+  document.querySelectorAll('.nav-item').forEach((b, i) => b.classList.toggle('on', ids[i] === cur));
+});
+</script>
+</body>
+</html>
